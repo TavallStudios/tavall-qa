@@ -23,25 +23,9 @@ pluginManagement {
                 content { includeGroupByRegex("org\\.tavall(?:\\..*)?") }
             }
         }
-        val privateMavenRepository = providers.environmentVariable("TAVALL_PRIVATE_MAVEN_REPOSITORY")
-            .orNull
-            ?.trim()
-            ?.takeIf(String::isNotBlank)
-        if (privateMavenRepository != null) {
-            maven {
-                name = "tavallPrivateMaven"
-                url = uri(privateMavenRepository)
-                content {
-                    includeGroupByRegex("org\\.tavall(?:\\..*)?")
-                    includeGroupByRegex("com\\.tavall(?:\\..*)?")
-                }
-            }
-        }
         maven {
             name = "TavallPrivate"
-            url = uri(providers.gradleProperty("tavallPrivateMavenRepository")
-                .orElse(providers.environmentVariable("TAVALL_PRIVATE_MAVEN_REPOSITORY"))
-                .orElse("/srv/dev-storage/deps/private/snapshots"))
+            url = uri("/srv/dev-storage/deps/private/snapshots")
         }
         gradlePluginPortal()
         mavenCentral()
@@ -51,16 +35,6 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
-        val privateMavenRepository = providers.environmentVariable("TAVALL_PRIVATE_MAVEN_REPOSITORY")
-            .orNull
-            ?.trim()
-            ?.takeIf(String::isNotEmpty)
-        if (privateMavenRepository != null) {
-            maven {
-                name = "TavallPrivateEnvironment"
-                url = uri(privateMavenRepository)
-            }
-        }
         maven {
             name = "TavallPrivateDefault"
             url = uri("/srv/dev-storage/deps/private/snapshots")
