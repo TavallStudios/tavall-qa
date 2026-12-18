@@ -37,8 +37,7 @@ dependencyResolutionManagement {
     repositories {
         maven {
             name = "TavallPrivateSnapshots"
-            url = uri(providers.environmentVariable("TAVALL_PRIVATE_MAVEN_REPOSITORY")
-                .orElse("/srv/dev-storage/deps/private/snapshots"))
+            url = uri("/srv/dev-storage/deps/private/snapshots")
             content {
                 includeGroupByRegex("org\\.tavall(?:\\..*)?")
                 includeGroupByRegex("com\\.tavall(?:\\..*)?")
