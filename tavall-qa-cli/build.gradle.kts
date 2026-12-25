@@ -12,7 +12,7 @@ val lowerDependencyAccess by tasks.registering(JavaExec::class) {
     classpath = dependencyAccessLowerer
     mainClass.set("org.tavall.dependency.access.DependencyAccessSourceLowererMain")
     javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(25))
+        languageVersion.set(JavaLanguageVersion.of(27))
     })
     val authored = layout.projectDirectory.dir("src/main/java")
     val lowered = layout.buildDirectory.dir("generated/sources/dependencyAccess/main")

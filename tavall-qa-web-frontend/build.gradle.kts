@@ -14,7 +14,7 @@ base {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
+        languageVersion.set(JavaLanguageVersion.of(27))
     }
     withSourcesJar()
 }
@@ -37,7 +37,7 @@ configure<com.github.gradle.node.NodeExtension> {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release.set(25)
+    options.release.set(27)
     options.encoding = "UTF-8"
     options.compilerArgs.add("-parameters")
 }
